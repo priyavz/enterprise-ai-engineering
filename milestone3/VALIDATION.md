@@ -123,3 +123,9 @@ The user confirmed all 60 automated regressions passed on their Mac, then provid
 | Interview questions for Candidate 010 | Cached selection used. The shared project was quoted once, with distinct React trade-off, TypeScript verification and total-tenure questions. |
 
 These four final live flows passed. The exact final-version live timings were not captured; the cold/warm benchmark above is from iteration 3. Earlier tests verified human report review, persistence restart recovery and all dashboard views. The assignment's actual 5–6 minute recording is still to be produced. All data is fictional; no real employment outcome or generalizable hiring accuracy is asserted.
+
+## Continuous integration policy
+
+The first live Milestone 2 RAG quality-gate run on the agentic-matching pull request completed 43 of 49 cases. Six provider rate-limit errors (`TooManyRequestsError`) left the evaluation incomplete. The completed cases reported recall@5, MRR, answer correctness, citation accuracy, faithfulness and refusal accuracy of 1.0, zero observed permission leaks, and p95 of 1449.48 ms. These partial metrics do not constitute a full-suite pass. The operational-failure and incomplete-evaluation gates correctly failed that run.
+
+The provider-free regression workflow runs both the legacy RAG tests and Milestone 3 agent/dashboard tests on every pull request, without passing API secrets. The live RAG workflow separately checks the PR's changed paths; changes under `milestone2/`, shared root filesystem/dependency/sample-data files or `resumes/` trigger the existing full live quality/latency gate. Other changes, including agent-only and CI-policy-only changes, skip the live job as not applicable. Manual dispatch runs the full live suite regardless of changed paths. No live thresholds, evaluator behavior or failure criteria have been relaxed. A skipped live job is not evidence that a complete live evaluation passed.

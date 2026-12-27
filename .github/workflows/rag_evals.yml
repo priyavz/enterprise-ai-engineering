@@ -8,7 +8,57 @@ permissions:
   contents: read
 
 jobs:
+  scope:
+    name: Determine live RAG evaluation scope
+    runs-on: ubuntu-latest
+    outputs:
+      run_live: ${{ steps.scope.outputs.run_live }}
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check changed RAG inputs
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          import subprocess
+
+          event = os.environ["EVENT_NAME"]
+          if event == "workflow_dispatch":
+              run_live = True
+          elif event == "pull_request":
+              revision = os.environ["BASE_SHA"] + "..." + os.environ["HEAD_SHA"]
+              changed = subprocess.check_output(
+                  ["git", "diff", "--no-renames", "--name-only", "-z", revision, "--"]
+              )
+              paths = [os.fsdecode(path) for path in changed.split(b"\0") if path]
+              shared = {"fs_tools.py", "requirements.txt", "generate_sample_data.py"}
+              run_live = any(
+                  path.startswith(("milestone2/", "resumes/")) or path in shared
+                  for path in paths
+              )
+          else:
+              raise RuntimeError("Unsupported workflow event")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"run_live={str(run_live).lower()}\n")
+          print(
+              "Live RAG evaluation required."
+              if run_live else
+              "Live RAG evaluation not applicable: no RAG inputs changed. Manual dispatch remains available."
+          )
+          PYTHON
+
   rag-evals:
+    needs: scope
+    if: ${{ needs.scope.outputs.run_live == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     defaults:
