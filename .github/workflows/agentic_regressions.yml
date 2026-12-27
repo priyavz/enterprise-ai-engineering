@@ -1,0 +1,48 @@
+name: Agentic and RAG offline regressions
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COHERE_API_KEY: ''
+      OPENAI_API_KEY: ''
+      OPENROUTER_API_KEY: ''
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            milestone2/enterprise-rag-cohere-optimized/requirements.txt
+            milestone3/requirements.txt
+            milestone3/requirements-ui.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt \
+            -r milestone2/enterprise-rag-cohere-optimized/requirements.txt \
+            -r milestone3/requirements-ui.txt
+          python -m pip check
+
+      - name: Run legacy RAG offline regressions
+        working-directory: milestone2/enterprise-rag-cohere-optimized
+        run: python -m pytest evals/ -v
+
+      - name: Run agent and dashboard regressions
+        run: python -m pytest milestone3/tests -v

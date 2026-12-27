@@ -1,0 +1,21 @@
+{
+  "scope": "One live Cohere cold and warm screening on the user's Mac, identical React + 3 years total experience query in separate persisted sessions. 100 fictional resumes; 15 eligible in each run. Startup and turn wall times exclude interactive idle time; turn time excludes final snapshot write. Not a p50/p95 benchmark or a measured dollar-cost reduction.",
+  "cold": {
+    "startup_ms": 2693.95,
+    "screening_ms": 5247.68,
+    "review_ms": 3853.19,
+    "startup_provider_attempts": 2,
+    "screening_provider_attempts": 3,
+    "new_document_embeddings": 100,
+    "eligible": 15
+  },
+  "warm": {
+    "startup_ms": 584.53,
+    "screening_ms": 1031.90,
+    "review_ms": 2.75,
+    "startup_provider_attempts": 0,
+    "screening_provider_attempts": 1,
+    "new_document_embeddings": 0,
+    "eligible": 15
+  }
+}
