@@ -1,0 +1,20 @@
+{
+  "description": "Hand-labelled expectations for eight deliberately constructed synthetic challenge fixtures (009–016). Grades: 0 not eligible; 1 eligible with basic or unverified evidence; 2 eligible with detailed project ownership and outcome evidence. Not an independent hiring evaluation or a full-corpus relevance set.",
+  "cases": [
+    {
+      "id": "react_total_3",
+      "query": "Find candidates with React and 3+ years experience",
+      "grades": {"candidate_009": 1, "candidate_010": 2, "candidate_011": 1, "candidate_012": 2, "candidate_013": 0, "candidate_014": 0, "candidate_015": 0, "candidate_016": 1}
+    },
+    {
+      "id": "react_skill_3",
+      "query": "Find candidates with 3 years of React experience",
+      "grades": {"candidate_009": 0, "candidate_010": 2, "candidate_011": 0, "candidate_012": 2, "candidate_013": 0, "candidate_014": 0, "candidate_015": 0, "candidate_016": 0}
+    },
+    {
+      "id": "react_total_5_optional_ts",
+      "query": "Find candidates with React; nice-to-have TypeScript; 5 years experience",
+      "grades": {"candidate_009": 0, "candidate_010": 2, "candidate_011": 1, "candidate_012": 2, "candidate_013": 0, "candidate_014": 0, "candidate_015": 0, "candidate_016": 1}
+    }
+  ]
+}

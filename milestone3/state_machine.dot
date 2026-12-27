@@ -1,0 +1,26 @@
+digraph ResumeScreening {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.36", ranksep="0.48", fontname="Helvetica", labelloc="t", label="Resume screening · LangGraph state machine", fontsize=20];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#C7D2E0", fillcolor="#EEF2F8", fontcolor="#172B46", margin="0.20,0.12"];
+  edge [fontname="Helvetica", fontsize=10, color="#778AA2", fontcolor="#384D65", arrowsize=0.7];
+  start [label="START / new conversational turn", shape=oval, fillcolor="#172B46", fontcolor="white", color="#172B46"];
+  parse [label="Parse JD and intent", fillcolor="#DBEAFE", color="#93B8F3"];
+  extract [label="Extract must-have / optional\nrequirements", fillcolor="#DBEAFE", color="#93B8F3"];
+  search [label="Search resume RAG\n(Isolated hybrid retrieval)", fillcolor="#D5F5EA", color="#6ECAB0"];
+  rank [label="Round 1 · Score all 100 candidates", fillcolor="#D5F5EA", color="#6ECAB0"];
+  deep [label="Round 2 · Evidence review of top 10", fillcolor="#D5F5EA", color="#6ECAB0"];
+  report [label="Round 3 · Recommendations\nGenerate evidence report", fillcolor="#EEE5FF", color="#BBA3F3"];
+  action [label="Tool action\nCompare / explain / questions / files", fillcolor="#EEE5FF", color="#BBA3F3"];
+  feedback [label="Human feedback\nReview or refine", fillcolor="#FFF0D4", color="#ECB96D"];
+  end [label="END of turn", shape=oval, fillcolor="#172B46", fontcolor="white", color="#172B46"];
+  start -> parse;
+  parse -> extract [label="new / refine"];
+  parse -> action [label="follow-up"];
+  parse -> feedback [label="approve"];
+  extract -> action [label="clarify", style=dashed];
+  extract -> search [label="changed + valid"];
+  extract -> feedback [label="unchanged", style=dashed];
+  search -> feedback [label="unavailable", style=dashed];
+  search -> rank -> deep -> report -> feedback -> end;
+  action -> feedback;
+  end -> start [label="next input · same thread checkpoint", style=dashed, color="#C07816", fontcolor="#84500B", constraint=false];
+}
